@@ -25,6 +25,7 @@ services:
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
       MAX_PAGES: ${MAX_PAGES:-300}
       PYTHONUNBUFFERED: "1"
+      GUARDRAIL_MODE: ${GUARDRAIL_MODE:-classifier}   # "classifier" (trained model) or "threshold" (old 0.10 rule)
     depends_on:
       db:
         condition: service_healthy
