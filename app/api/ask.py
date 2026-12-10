@@ -1,9 +1,10 @@
 import os
 from groq import Groq
 from dotenv import load_dotenv
-from app.api.search import rerank_chunks, search_chunks, reranker
+from app.api.search import rerank_chunks, rerank_scores, search_chunks, reranker
 import re
 from app.api.agent import run_agent
+from app.api.answerability import should_answer, use_classifier
 
 NOT_FOUND_PHRASES = ["couldn't find", "could not find", "not in the", "not found", "no information"]
 
@@ -68,15 +69,20 @@ def get_answer(question,source_filter=None):
     # Step 2: Guadrail- check on the best Vector score
     # results[0]= first/best chunk, [2]=the score (index 0=source, 1=content, 2=score)
     top_score = results[0][2]
-    if top_score < 0.10:
+
+    # Guardrail: my trained answerability classifier decides whether the document can answer
+    # (falls back to the old "score < 0.10" rule if the model is unavailable).
+    # The classifier needs the rerank scores, so compute them once here and reuse them below.
+    scores = rerank_scores(question, results) if use_classifier() else None
+    if not should_answer(question, results, scores):
         return {
          "answer":"I couldn't find relevant information in the documentation.",
          "sources": [],
          "citations":[],
          "top_score": round(top_score, 3)
         }
-    # Rerank the 20 candidates and keep the best 2
-    results = rerank_chunks(question, results, top_n=3)
+    # Rerank the 20 candidates and keep the best 3
+    results = rerank_chunks(question, results, top_n=3, scores=scores)
  
     # Step 3: Build context from the top chunks i.e. we will build the prompt
     # We join all 2 chunks into one block of text for the LLM

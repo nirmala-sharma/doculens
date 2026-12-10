@@ -59,19 +59,22 @@ def search_chunks(questions, top_K=20, source_filter=None):
 
     return results
 
-def rerank_chunks(question, results, top_n=5):
+def rerank_scores(question, results):
+    # Reranker gives one relevance score per chunk (higher = more relevant), in the same order
+    if not results:
+        return []
+    return [float(s) for s in reranker.rerank(question, [r[1] for r in results], batch_size = 8)]
+
+def rerank_chunks(question, results, top_n=5, scores=None):
     #results = list of (source, content, vector_score) from search_chunks
+    # scores: rerank scores already computed (e.g. by the answerability check), to avoid reranking twice
     if not results:
         return []
 
-    # Pull out just the chunk texts
-    documents = [r[1] for r in results]
-
-    # Reranker gives one relevance score per chunk (higher = more relevant)
-    rerank_scores = list(reranker.rerank(question, documents, batch_size = 8))
+    chunk_scores = scores if scores is not None else rerank_scores(question, results)
 
     # Pair each result with its rerank score
-    scored = list(zip(results,rerank_scores))
+    scored = list(zip(results,chunk_scores))
 
     # Sort by rerank score, best first
     scored.sort(key=lambda x:x[1],reverse=True)

@@ -1,0 +1,23 @@
+{
+ "model": "logistic regression",
+ "trained_on": "225 labelled questions from 5 documents",
+ "date": "2026-12-09",
+ "weights": {
+  "top_vec": -0.8721045514396961,
+  "vec_gap": -0.8267723722939421,
+  "mean_top5_vec": 1.8133433705885829,
+  "n_words": -0.09233426950435036,
+  "top_rerank": 0.3828476179541392,
+  "rerank_gap": 0.06933391409892106
+ },
+ "bias": 1.6206224011831443,
+ "decision_threshold": 0.5,
+ "standardized_weights": {
+  "top_vec": -0.131,
+  "vec_gap": -0.056,
+  "mean_top5_vec": 0.232,
+  "n_words": -0.164,
+  "top_rerank": 2.54,
+  "rerank_gap": 0.34
+ }
+}

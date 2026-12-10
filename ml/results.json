@@ -1,0 +1,86 @@
+[
+ {
+  "model": "Fixed rule (score >= 0.10)",
+  "features": "top_vec only",
+  "cv_accuracy": 0.7555555555555555,
+  "cv_std": 0.0,
+  "cv_wrong_refusals_per_run": 14,
+  "cv_wrong_answers_per_run": 41,
+  "test_accuracy": 0.9032258064516129,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 1,
+  "test_n": 31
+ },
+ {
+  "model": "Logistic regression",
+  "features": "vector only",
+  "cv_accuracy": 0.7813333333333332,
+  "cv_std": 0.04340108663371983,
+  "cv_wrong_refusals_per_run": 20.8,
+  "cv_wrong_answers_per_run": 28.4,
+  "test_accuracy": 0.9032258064516129,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 1,
+  "test_n": 31
+ },
+ {
+  "model": "Decision tree (depth 3)",
+  "features": "vector only",
+  "cv_accuracy": 0.7253333333333335,
+  "cv_std": 0.05617608998871097,
+  "cv_wrong_refusals_per_run": 26.4,
+  "cv_wrong_answers_per_run": 35.4,
+  "test_accuracy": 0.8709677419354839,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 2,
+  "test_n": 31
+ },
+ {
+  "model": "Neural network (MLP 16)",
+  "features": "vector only",
+  "cv_accuracy": 0.7857777777777777,
+  "cv_std": 0.0425739733860553,
+  "cv_wrong_refusals_per_run": 18.2,
+  "cv_wrong_answers_per_run": 30.0,
+  "test_accuracy": 0.8387096774193549,
+  "test_wrong_refusals": 3,
+  "test_wrong_answers": 2,
+  "test_n": 31
+ },
+ {
+  "model": "Logistic regression",
+  "features": "vector + rerank",
+  "cv_accuracy": 0.8675555555555554,
+  "cv_std": 0.0488808074128623,
+  "cv_wrong_refusals_per_run": 13.4,
+  "cv_wrong_answers_per_run": 16.4,
+  "test_accuracy": 0.9354838709677419,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 0,
+  "test_n": 31
+ },
+ {
+  "model": "Decision tree (depth 3)",
+  "features": "vector + rerank",
+  "cv_accuracy": 0.8595555555555555,
+  "cv_std": 0.03860275688997059,
+  "cv_wrong_refusals_per_run": 13.4,
+  "cv_wrong_answers_per_run": 18.2,
+  "test_accuracy": 0.9354838709677419,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 0,
+  "test_n": 31
+ },
+ {
+  "model": "Neural network (MLP 16)",
+  "features": "vector + rerank",
+  "cv_accuracy": 0.8746666666666666,
+  "cv_std": 0.04740370355901646,
+  "cv_wrong_refusals_per_run": 11.8,
+  "cv_wrong_answers_per_run": 16.4,
+  "test_accuracy": 0.9032258064516129,
+  "test_wrong_refusals": 2,
+  "test_wrong_answers": 1,
+  "test_n": 31
+ }
+]
