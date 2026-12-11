@@ -1,0 +1,526 @@
+{
+ "threshold/numpy": {
+  "passed": 20,
+  "total": 20,
+  "avg_refusal_ms": 15,
+  "rows": [
+   {
+    "question": "What is a NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2544,
+    "answer": "A NumPy array is the core data structure of the NumPy library. It is an **n‑dimensional array** (ndarray) that stores elements of a single, homogeneous data typ"
+   },
+   {
+    "question": "How is a NumPy array different from a Python list?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 3344,
+    "answer": "A NumPy array is a fixed‑size, homogeneous, rectangular n‑dimensional container that stores elements of the same data type and is optimized for speed and memory"
+   },
+   {
+    "question": "What does the shape attribute of an array represent?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2315,
+    "answer": "The shape attribute of a NumPy array is a tuple of non‑negative integers that specifies the number of elements along each dimension of the array. It describes t"
+   },
+   {
+    "question": "What is broadcasting in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2392,
+    "answer": "Broadcasting in NumPy is the process that lets the library perform arithmetic operations on arrays that do not have exactly the same shape.  When two arrays are"
+   },
+   {
+    "question": "What function creates an array filled with zeros?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2300,
+    "answer": "The function that creates an array filled with zeros is `np.zeros`. It returns an array whose elements are all zero. [1]"
+   },
+   {
+    "question": "What is the dtype of a NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2570,
+    "answer": "The type of a NumPy array is stored in its **`dtype` attribute**.  \nThe `dtype` object describes the element type, bit‑width, byte‑order, and other properties o"
+   },
+   {
+    "question": "What does np.reshape do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2600,
+    "answer": "`np.reshape` changes the shape of an array to the dimensions you specify, producing a new view (or copy) of the data arranged in the requested shape.  \nFor exam"
+   },
+   {
+    "question": "What is a universal function (ufunc) in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2436,
+    "answer": "A universal function (ufunc) in NumPy is a function that operates on `ndarray`s in an element‑by‑element fashion, supporting array broadcasting, type‑casting, a"
+   },
+   {
+    "question": "What is the difference between copy and view in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2919,
+    "answer": "In NumPy a **view** is a new array object that shares the same underlying data buffer as the original array.  \n* The view’s `base` attribute points to the origi"
+   },
+   {
+    "question": "How do you index a 2D NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2639,
+    "answer": "To index a 2‑D NumPy array you use the standard row‑column syntax.  \nFor an array `a`:\n\n```python\n# element in row 0, column 1\nvalue = a[0, 1]\n\n# entire first r"
+   },
+   {
+    "question": "What does np.linspace do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2640,
+    "answer": "`np.linspace` creates an array of evenly‑spaced values over a specified interval.  \nIt takes a start value, an end value, and a `num` argument that specifies ho"
+   },
+   {
+    "question": "What is axis in NumPy operations?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2440,
+    "answer": "In NumPy, many aggregation functions (such as `sum`, `min`, `max`, etc.) can be applied along a specific dimension of an array.  \nThe **axis** argument tells Nu"
+   },
+   {
+    "question": "What does np.concatenate do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2604,
+    "answer": "`np.concatenate` joins two or more arrays together along a specified axis (by default along the first axis).  \nIt can be used to stack arrays either row‑wise or"
+   },
+   {
+    "question": "What is the purpose of np.arange?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2472,
+    "answer": "`np.arange` is a 1‑D array‑creation function that generates arrays with regularly incrementing values, typically requiring at least a start and stop argument to"
+   },
+   {
+    "question": "What does the transpose operation do to an array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2418,
+    "answer": "The transpose operation returns a view of the array with its axes swapped.  \n- For a two‑dimensional array, rows become columns and columns become rows.  \n- For"
+   },
+   {
+    "question": "What is the weather in New York today?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 26,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "Who is the current president of the United States?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 14,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is the capital of France?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 12,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "How do I make pasta?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 11,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is the stock price of Apple?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 10,
+    "answer": "I couldn't find relevant information in the documentation."
+   }
+  ]
+ },
+ "threshold/resume": {
+  "passed": 8,
+  "total": 11,
+  "avg_refusal_ms": 227,
+  "rows": [
+   {
+    "question": "What did Nirmala contribute to Center Randomize?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1146,
+    "answer": "Nirmala contributed to Center Randomize by merging four pull requests that fixed a command‑line crash and added school/center search functionality along with a "
+   },
+   {
+    "question": "What is Ghost charges?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1282,
+    "answer": "Ghost Charges is a full‑stack application that detects recurring subscription charges in bank‑statement PDFs. It uses a Python API (FastAPI) to parse PDFs acros"
+   },
+   {
+    "question": "What is LogSignals?",
+    "should_answer": true,
+    "passed": false,
+    "answered": false,
+    "latency_ms": 24,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What accuracy did Digit Detective achieve?",
+    "should_answer": true,
+    "passed": false,
+    "answered": false,
+    "latency_ms": 13,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "How many JUnit tests does LogSignals have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1051,
+    "answer": "LogSignals has 25 JUnit tests. [1]"
+   },
+   {
+    "question": "How many pytest tests does Ghost Charges have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 930,
+    "answer": "Ghost Charges has **37 pytest tests**[1]."
+   },
+   {
+    "question": "Which projects use FastAPI?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1484,
+    "answer": "The projects that use FastAPI are:\n\n- **DocuLens** – a citation‑first LLM application that uses FastAPI for its API layer[1].  \n- **Ghost Charges** – a subscrip"
+   },
+   {
+    "question": "Which certifications does Nirmala have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1390,
+    "answer": "Nirmala has the following certifications: IBM – Python for Data Science, AI & Development; Google – GenAI Prompt Engineering. [1]"
+   },
+   {
+    "question": "which programming languages does Nirmala know?",
+    "should_answer": true,
+    "passed": false,
+    "answered": true,
+    "latency_ms": 1277,
+    "answer": "Nirmala’s résumé lists the following programming languages:\n\n- **Python** – used throughout her projects and certifications [2][3]  \n- **C#** – employed in her "
+   },
+   {
+    "question": "What is Nirmala's salary expectation?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 848,
+    "answer": "I couldn't find this in the provided document."
+   },
+   {
+    "question": "What is Nirmala's favorite movie?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 22,
+    "answer": "I couldn't find relevant information in the documentation."
+   }
+  ]
+ },
+ "classifier/numpy": {
+  "passed": 20,
+  "total": 20,
+  "avg_refusal_ms": 1390,
+  "rows": [
+   {
+    "question": "What is a NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2594,
+    "answer": "A NumPy array is the core data structure of the NumPy library. It is an **ndarray** – an n‑dimensional array object that stores data of a single, homogeneous ty"
+   },
+   {
+    "question": "How is a NumPy array different from a Python list?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2976,
+    "answer": "A NumPy array differs from a Python list in several key ways:\n\n* **Homogeneity and type consistency** – All elements in a NumPy array must be of the same data t"
+   },
+   {
+    "question": "What does the shape attribute of an array represent?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2236,
+    "answer": "The shape attribute of a NumPy array is a tuple of non‑negative integers that specifies the number of elements along each dimension of the array. It describes t"
+   },
+   {
+    "question": "What is broadcasting in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2471,
+    "answer": "Broadcasting in NumPy is a set of rules that allow arrays of different shapes to be combined in element‑by‑element operations without making unnecessary copies "
+   },
+   {
+    "question": "What function creates an array filled with zeros?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2078,
+    "answer": "The function that creates an array filled with zeros is `np.zeros()`[1][2]."
+   },
+   {
+    "question": "What is the dtype of a NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2643,
+    "answer": "The data type of a NumPy array is stored in its **`dtype` attribute**.  \nAccessing `array.dtype` returns a `dtype` object that describes the element type, bit‑w"
+   },
+   {
+    "question": "What does np.reshape do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2703,
+    "answer": "`np.reshape` changes the shape of an array to the dimensions you specify, producing a new array that contains the same data but arranged in the new shape.  \nFor"
+   },
+   {
+    "question": "What is a universal function (ufunc) in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2995,
+    "answer": "A universal function (ufunc) in NumPy is a callable object that performs element‑by‑element operations on `ndarray` objects.  It wraps a basic 1‑D loop so that "
+   },
+   {
+    "question": "What is the difference between copy and view in NumPy?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2625,
+    "answer": "In NumPy a **view** is a new `ndarray` object that shares the same underlying data buffer as another array.  \nA **copy** is a new `ndarray` that has its own sep"
+   },
+   {
+    "question": "How do you index a 2D NumPy array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2612,
+    "answer": "To index a 2‑D NumPy array you use the same comma‑separated syntax that is shown for higher‑dimensional arrays.  \nFor example, if `a` is a 2‑D array you can:\n\n*"
+   },
+   {
+    "question": "What does np.linspace do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2505,
+    "answer": "`np.linspace` creates an array of evenly‑spaced values between a start and stop value.  \nIt takes a `num` argument that specifies how many elements the returned"
+   },
+   {
+    "question": "What is axis in NumPy operations?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2592,
+    "answer": "In NumPy, **axis** is an integer that tells a function which dimension of an array to operate along.  \n- When you give `axis=0`, the operation is applied along "
+   },
+   {
+    "question": "What does np.concatenate do?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2756,
+    "answer": "`np.concatenate` joins a sequence of arrays into a single array.  \nIt concatenates the arrays along a specified axis (by default the first axis) and returns a n"
+   },
+   {
+    "question": "What is the purpose of np.arange?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2692,
+    "answer": "`np.arange` is a 1‑D array‑creation function that generates an array of regularly incrementing values between a start and stop point (with an optional step and "
+   },
+   {
+    "question": "What does the transpose operation do to an array?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 2319,
+    "answer": "The transpose operation returns a view of the array with its axes swapped.  \n- For a two‑dimensional array it flips rows and columns, so a shape of \\((m,n)\\) be"
+   },
+   {
+    "question": "What is the weather in New York today?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 1468,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "Who is the current president of the United States?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 1434,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is the capital of France?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 1150,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "How do I make pasta?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 1446,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is the stock price of Apple?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 1451,
+    "answer": "I couldn't find relevant information in the documentation."
+   }
+  ]
+ },
+ "classifier/resume": {
+  "passed": 9,
+  "total": 11,
+  "avg_refusal_ms": 243,
+  "rows": [
+   {
+    "question": "What did Nirmala contribute to Center Randomize?",
+    "should_answer": true,
+    "passed": false,
+    "answered": false,
+    "latency_ms": 235,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is Ghost charges?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 922,
+    "answer": "Ghost Charges is a full‑stack application that parses bank‑statement PDFs across different bank layouts and detects recurring charges. The Python API extracts t"
+   },
+   {
+    "question": "What is LogSignals?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1239,
+    "answer": "LogSignals is a Log Monitoring & Anomaly Detection API built with Java, Spring Boot, PostgreSQL, JWT, and JUnit. It exposes a Java REST API that tests applicati"
+   },
+   {
+    "question": "What accuracy did Digit Detective achieve?",
+    "should_answer": true,
+    "passed": false,
+    "answered": false,
+    "latency_ms": 257,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "How many JUnit tests does LogSignals have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 976,
+    "answer": "LogSignals has **25 JUnit tests**[1]."
+   },
+   {
+    "question": "How many pytest tests does Ghost Charges have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1005,
+    "answer": "Ghost Charges has 37 pytest tests [1]."
+   },
+   {
+    "question": "Which projects use FastAPI?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1339,
+    "answer": "The projects that use FastAPI are:\n\n- **DocuLens** – a citation‑first LLM application that uses FastAPI for its API layer [1].\n- **Ghost Charges** – a subscript"
+   },
+   {
+    "question": "Which certifications does Nirmala have?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 856,
+    "answer": "Nirmala holds the following certifications: IBM – Python for Data Science, AI & Development; Google – GenAI Prompt Engineering [1]."
+   },
+   {
+    "question": "which programming languages does Nirmala know?",
+    "should_answer": true,
+    "passed": true,
+    "answered": true,
+    "latency_ms": 1721,
+    "answer": "Nirmala’s résumé lists the following programming languages:\n\n- **Python** – used in her certifications and in multiple projects such as DocuLens, Digit Detectiv"
+   },
+   {
+    "question": "What is Nirmala's salary expectation?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 253,
+    "answer": "I couldn't find relevant information in the documentation."
+   },
+   {
+    "question": "What is Nirmala's favorite movie?",
+    "should_answer": false,
+    "passed": true,
+    "answered": false,
+    "latency_ms": 227,
+    "answer": "I couldn't find relevant information in the documentation."
+   }
+  ]
+ }
+}
