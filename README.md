@@ -8,7 +8,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green?style=flat-square&logo=fastapi)
 ![PostgreSQL](https://img.shields.io/badge/pgvector-PostgreSQL-blue?style=flat-square&logo=postgresql)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker)
-![CI](https://img.shields.io/github/actions/workflow/status/nirmala-sharma/doculens/ci.yml?style=flat-square&label=CI)
+![CI/CD](https://img.shields.io/github/actions/workflow/status/nirmala-sharma/doculens/cicd.yml?style=flat-square&label=CI%2FCD)
 
 🔗 **Live Demo:** [brilliant-beijinho-a6069f.netlify.app](https://brilliant-beijinho-a6069f.netlify.app/)
 
@@ -114,10 +114,9 @@ The LLM never runs anything itself: it only *asks* for a search, and my code run
 | PDF parsing | pdfplumber | Page-by-page text extraction for page-level citations |
 | Frontend | Vanilla HTML/CSS/JS | Zero dependencies, instant load |
 | Rate limiting | slowapi | Limits requests per IP address on /ask and /upload |
-| Container | Docker Compose | Reproducible dev environment |
-| Testing | pytest + two evaluation suites | Unit tests (with a fake LLM for the agent); evaluations for answer quality |
-| CI | GitHub Actions | Runs the tests on every push and pull request |
-| Hosting | Render (API) + Netlify (frontend) | Free-tier deployment |
+| Containerization | Docker + Docker Compose | Consistent local development and production environments |
+| CI/CD | GitHub Actions | Automated testing and test-gated production deployment |
+| Hosting | Render (Dockerized API) + Netlify (frontend) | Cloud deployment |
 
 ---
 
@@ -316,7 +315,7 @@ doculens/
 │   ├── evaluation.py           # 20-question evaluation (NumPy guide)
 │   └── evaluation_resume.py    # 11 harder questions (resume)
 ├── .github/workflows/
-│   └── ci.yml                  # GitHub Actions CI
+│   └── cicd.yml                # Automated testing and production deployment
 ├── .dockerignore               # Keeps venv, .env, PDFs out of Docker images
 ├── docker-compose.yml
 ├── Dockerfile
@@ -483,10 +482,56 @@ python tests/evaluation_resume.py
 - **Unit tests:** health endpoint, citation validation (made-up citations removed, `【1】` normalized, renumbering), a regression test for the refusal path, agent tests that use a fake LLM (direct answer, search then answer, step limit), upload limits (too large, too many pages, damaged PDF), rate limiting (the 6th upload in a minute gets 429), and the answerability classifier (decisions, old-rule mode, fallback when the model is missing or fails).
 - **Evaluation suites:** 20 questions on the 721-page NumPy User Guide (`evaluation.py`) and 11 harder questions on a resume (`evaluation_resume.py`), run manually.
 
-CI runs automatically on every push to `main` and `develop`.
-
+CI runs automatically on pushes and pull requests targeting `main` and `develop`. Production deployment runs only on pushes to `main` after all tests pass.
 ---
 
+## CI/CD and Deployment
+
+DocuLens uses GitHub Actions for automated testing and continuous deployment of its Dockerized backend to Render. Deployment is triggered only after all CI tests pass, preventing commits with failing tests from being deployed through the pipeline.
+
+```mermaid
+flowchart TD
+    A[Push or Pull Request] --> B[GitHub Actions: CI]
+    B --> C[Run pytest]
+    C --> D{Tests pass?}
+    D -->|No| E[Deployment skipped]
+    D -->|Yes| F{Push to main?}
+    F -->|No| G[CI complete]
+    F -->|Yes| H[CD: Render deploy hook]
+    H --> I[Build Docker image]
+    I --> J[Start Docker container]
+    J --> K[Health check: /health]
+    K -->|Healthy| L[Live DocuLens API]
+```
+
+### Continuous Integration (CI)
+
+- Triggered on pushes and pull requests targeting `main` and `develop`.
+- Checks out the source code, sets up Python 3.11, and installs dependencies.
+- Runs automated tests using `pytest tests/ -v`.
+- Stores sensitive credentials in GitHub Secrets.
+
+### Continuous Deployment (CD)
+
+- Runs only on pushes to `main` after the CI job succeeds (`needs: test`).
+- Uses a Render deploy hook to trigger deployment of the tested commit (`GITHUB_SHA`).
+- Render builds the Docker image using the project's Dockerfile and starts the application container.
+- Docker layer caching speeds up subsequent builds.
+- Render's independent auto-deployment is disabled so deployments are controlled by the CI/CD pipeline.
+- Render monitors application availability through the `/health` endpoint.
+
+### Pipeline Verification
+
+- Successfully verified automated testing and Docker-based deployment on Render.
+- Intentionally introduced a failing unit test to confirm that the deployment job was skipped.
+- Verified that the deployed commit matches the tested GitHub commit.
+- Confirmed that the production health endpoint returns HTTP 200.
+
+**Workflow:** [`.github/workflows/cicd.yml`](.github/workflows/cicd.yml)
+
+**Note:** The pipeline manages backend deployment. The Netlify frontend is deployed separately. GitHub Actions triggers Render deployment but does not currently poll for its final deployment status.
+
+---
 ## Roadmap
 
 - [x] RAG evaluation suite with 20 test cases (keyword + refusal accuracy)
@@ -499,6 +544,10 @@ CI runs automatically on every push to `main` and `develop`.
 - [x] Upload limits (file size and page count)
 - [x] Rate limiting on /ask and /upload
 - [x] Trained answerability classifier to replace the fixed 0.10 guardrail
+- [x] Automated CI/CD pipeline using GitHub Actions
+- [x] Test-gated production deployment to Render
+- [x] Docker-based production deployment
+- [x] Application health monitoring
 - [ ] Structured output for the final answer
 - [ ] Retrieval strategy comparison: BM25 and hybrid search with Reciprocal Rank Fusion, measured with Hit@k and MRR
 - [ ] Cleaner PDF text extraction (some PDFs produce words glued together)
