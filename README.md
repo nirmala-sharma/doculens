@@ -12,7 +12,8 @@
 
 🔗 **Live Demo:** [brilliant-beijinho-a6069f.netlify.app](https://brilliant-beijinho-a6069f.netlify.app/)
 
-</div>
+Watch DocuLens in action — from uploading a PDF to 
+generating grounded answers with source citations.[![YouTube](https://img.shields.io/badge/YouTube-Video%20Walkthrough-red?logo=youtube)](https://www.youtube.com/watch?v=zSZEmcT7CLI)
 
 ---
 
